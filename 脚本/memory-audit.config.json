@@ -1,0 +1,26 @@
+{
+  "files": [
+    "../AGENTS.md",
+    "../README.md",
+    "../记忆/人格.md",
+    "../记忆/MEMORY.md",
+    "../记忆/CANDIDATES.md"
+  ],
+  "ceiling": {
+    "AGENTS.md": 20000
+  },
+  "ceilingWarn": {
+    "AGENTS.md": 18000
+  },
+  "sectionMaxLines": 100,
+  "checkPaths": true,
+  "candidates": "../记忆/CANDIDATES.md",
+  "sectionRefs": {
+    "target": "../README.md",
+    "scan": [
+      "../AGENTS.md",
+      "../记忆/人格.md",
+      "../记忆/CANDIDATES.md"
+    ]
+  }
+}

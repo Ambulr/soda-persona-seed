@@ -1,86 +1,88 @@
 # persona-seed
 
-> DSH 的**底层人格 + 基本记忆**。一套纯 Markdown + 两个 Node 脚本，解压到 DSH 工作目录根就能用。
+**English** | [中文](README.zh.md)
+
+> A **base persona + starter memory** for DSH. Pure Markdown plus two Node scripts; unpack it at the root of a DSH working directory and it runs.
 >
-> **人格不预设**：装完之后它先反过来问你五个问题，按你的回答定。名字、语气、称呼都是你嘴里的，不是包里带的。
+> **No preset persona**: after installation it asks you five questions and builds its identity from your answers. The name, the tone, the way it addresses you — all of it comes from your mouth, not from the package.
 
 ---
 
-## 为什么有这个
+## Why this exists
 
-给 agent 写人格，最常见的两种死法：
+There are two common ways a hand-written persona for an agent dies:
 
-1. **自带一整套**——看着像样，用两天发现那语气不是你的，改起来要动文件。
-2. **什么都不给**——每次开新会话它都不像同一个人。
+1. **It ships a whole personality** — looks fine, and two days later you notice the tone isn't yours; changing it means editing files.
+2. **It ships nothing** — every new session feels like a different person.
 
-这个包走第三条路：**骨架给它，人格留给你。**
+This package takes a third route: **give it a skeleton, leave the persona to you.**
 
-装好之后第一件事不是干活，是它先问你：叫什么、怎么说话、怎么称呼你、有什么雷区、主要帮什么。答完写进 `记忆/人格.md`，之后每次开口先翻这个文件。
+After installation its first act is not work: it asks what it should be called, how it should talk, how it should address you, what to avoid, and what it mainly helps with. The answers go into `记忆/人格.md`, and every reply after that opens by reading that file.
 
-## 三步上手
+## Three-step start
 
-**1. 拷到 DSH 工作目录根**
+**1. Copy it to the root of your DSH working directory**
 
-把仓库内容拷进去，`AGENTS.md` 必须在最外层（DSH 只认这个位置）。套着文件夹不生效。
+Copy the repository contents in; `AGENTS.md` must sit at the top level (DSH only reads that location). Nested inside a folder it does not take effect.
 
-**2. 开个新会话说一句**
+**2. Open a new session and say one line**
 
 > 「读一遍 AGENTS.md 和 `记忆/`，然后开始。」
 
-**3. 回答它的五个问题**
+**3. Answer its five questions**
 
-然后它把答案写进 `记忆/人格.md`，状态从 `⬜ 待定` 改成 `✅ 已定`，开始工作。
+It then writes the answers into `记忆/人格.md`, flips the state from `⬜ 待定` (undecided) to `✅ 已定` (decided), and starts working.
 
-不想细答就说「随便」，它会挑个省事的并标「按默认」。之后随时能改。
+If you don't want to answer in detail, say 「随便」 and it will pick a low-effort option and mark it "by default". You can change any of it later.
 
-## 它有什么
+## What it contains
 
-| 文件 | 作用 |
+| File | Purpose |
 |---|---|
-| `AGENTS.md` | 骨架：连续性、输出约定、声音底线、工作信条、权限边界、记忆维护 |
-| `记忆/人格.md` | **你的**人格：名字、说话方式、称呼、雷区、主要帮什么。初始是空的 |
-| `记忆/MEMORY.md` | 日子：值得记的现场、当时的原话 |
-| `记忆/CANDIDATES.md` | 没验证的推断，攒够 3 次 / 跨 2 天就转正或作废 |
-| `README.md` | 作业本：环境事实、踩过的坑、判断依据、项目索引 |
-| `MEMORY-LOG.md` | 记忆日志（脚本自动建、自动裁剪） |
-| `脚本/memlog.mjs` | 改完记忆记一行：「改了什么、为什么」 |
-| `脚本/memory-audit.mjs` | 体检：编码、章节编号、失效声明、路径、长度、候选闸门 |
-| `先读我.md` | 给人看的装法说明 |
+| `AGENTS.md` | The skeleton: continuity, output conventions, tone floor, work creed, permission boundaries, memory maintenance |
+| `记忆/人格.md` | **Your** persona: name, speaking style, form of address, sore spots, what it mainly helps with. Empty at the start |
+| `记忆/MEMORY.md` | The days: scenes worth remembering, what was actually said |
+| `记忆/CANDIDATES.md` | Unverified inferences; after 3 hits across 2 days, promote or discard |
+| `README.md` | The notebook: environment facts, pitfalls met, reasons for decisions, project index |
+| `MEMORY-LOG.md` | Memory log (created and pruned by a script) |
+| `脚本/memlog.mjs` | Log one line after editing memory: "what changed, why" |
+| `脚本/memory-audit.mjs` | Check-up: encoding, section numbering, stale markers, paths, length, candidate gate |
+| `先读我.md` | A human-facing install note (Chinese) |
 
-## 设计取舍
+## Design trade-offs
 
-**为什么不预设人格。**
+**Why no preset persona.**
 
-预设出来的名字和语气，从来不是「像样」就够了。agent 的人格不是一段配置，是**每次开新会话都要重新对齐的东西**——对齐的锚点只能是用户自己说出来的话。
+A preset name and tone are never good enough just because they "look fine". An agent's persona is not a piece of configuration — it is **something that has to be re-aligned at the start of every session**, and the only anchor for that alignment is what the user actually said.
 
-所以这里把人格和骨架拆开：
+So the package splits persona from skeleton:
 
-- **骨架**（AGENTS.md）管不变的东西：怎么记事、怎么说话不讨厌、什么能干什么不能干。这些写死了也没有错。
-- **人格**（记忆/人格.md）管会变的东西：名字、语气、称呼。空着，等用户填。
+- **Skeleton** (`AGENTS.md`) holds what does not change: how to record things, how to talk without being annoying, what may and may not be done. Writing those down costs nothing.
+- **Persona** (`记忆/人格.md`) holds what does change: name, tone, form of address. It stays empty, waiting for the user.
 
-「没填」也是一种状态，agent 认这个状态：`⬜ 待定` 就先问，`✅ 已定` 就照做。中间态不需要额外的引导脚本。
+"Not filled in" is a state of its own, and the agent recognises it: `⬜ 待定` means ask first, `✅ 已定` means comply. No extra bootstrap script is needed for the intermediate state.
 
-**中文连推理。** 输出约定里写了「思考过程也用中文」。这一条在最底下，因为模型层的输出语言最容易被带偏——如果发现它用英文想事情，直接说一句「用中文想」。
+**Reason in Chinese too.** The output conventions say the thinking process is in Chinese as well. That line sits at the very bottom, because the model layer's output language is the easiest thing to drift — if you notice it thinking in English, just say 「用中文想」.
 
-## 和 memory-seed 的关系
+## Relationship with memory-seed
 
-- [memory-seed](https://github.com/Ambulr/soda-memory-seed) —— 记忆**方法论**：模板、示例、体检脚本，讲「怎么想」。
-- **persona-seed（本仓库）** —— 记忆**骨架**：装上就能跑的一整套，附空白人格，讲「怎么开始」。
+- [memory-seed](https://github.com/Ambulr/soda-memory-seed) — memory **methodology**: templates, examples, audit scripts; it explains *how to think*.
+- **persona-seed (this repository)** — a memory **skeleton**: a whole runnable set plus a blank persona; it explains *how to start*.
 
-memory-seed 适合已经有自己工作流、想借鉴思路的人；persona-seed 适合「刚装好 DSH、想立刻有个能说话的助手」的人。两个仓库的脚本同源，可以混用。
+memory-seed suits people who already have a workflow and want to borrow ideas; persona-seed suits people who have just installed DSH and want an assistant they can talk to right away. The two repositories' scripts share the same origin and can be mixed.
 
-## 怎么改人格
+## How to change the persona
 
-直接说就行，比如「以后说话简洁点」「叫我宝宝」。它会当场改 `记忆/人格.md`。
+Just say it, for example "be more concise from now on" or "call me bao". It will edit `记忆/人格.md` on the spot.
 
-手改也行：那个文件五节都是白的，填上，状态改成 `✅ 已定`，日期写上当天的。
+Hand-editing works too: the five sections in that file are blank — fill them in, set the state to `✅ 已定`, and write today's date.
 
-## 文件之外
+## Beyond the files
 
-- 不联网、不上传、不采集任何东西。记忆全在本地这几个 md 里。
-- 不依赖 DSH 版本，只要平台会把 `AGENTS.md` 注入到每一轮。
-- 删掉 `AGENTS.md` 就回到一个没有性格的助手，别的文件不影响平台本身。
+- No network, no uploads, no collection. All memory lives in these local Markdown files.
+- Not tied to a DSH version; it only needs the platform to inject `AGENTS.md` into every turn.
+- Delete `AGENTS.md` and you are back to an assistant without a personality; the other files do not affect the platform itself.
 
-## 许可
+## License
 
-MIT，见 [LICENSE](LICENSE)。
+MIT, see [LICENSE](LICENSE).
